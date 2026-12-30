@@ -273,9 +273,71 @@ body:has(.cart[open]) {overflow:hidden}
   .wordmark{font-size:.77rem;letter-spacing:.08em}
   .brand{gap:6px}
 }
+.shop-dd {--cream:#fcfaff;--paper:#fff;--ink:#34204b;--muted:#68577a;--accent:#6b4992;--line:#e5dbed}
+.shop-dd .top {min-height:76px}
+.shop-dd .brand-icon {width:42px;height:42px;border:1px solid #e5d8f2}
+.shop-dd .wordmark {font:600 clamp(.95rem,2.8vw,1.3rem)/1 Georgia,serif;letter-spacing:.11em}
+.shop-dd .cart-toggle {border-radius:28px}
+.dd-intro {
+  position:relative;display:grid;grid-template-columns:.83fr 1.18fr .83fr;
+  align-items:center;gap:clamp(13px,2.7vw,32px);min-height:420px;padding:30px clamp(15px,4.2vw,50px);
+  background:radial-gradient(ellipse at 50% 60%,#fdfaff 0,#f2e9fa 75%,#e9dff3 100%);
+  border:1px solid var(--line);border-radius:32px;text-align:center
+}
+.dd-intro .hero-copy {grid-column:2;grid-row:1;padding:0;align-self:center}
+.dd-intro .hero-copy p {max-width:none;margin:12px 0 18px}
+.dd-intro .hero-copy .hero-section-name {margin:0 0 12px;font-size:.78rem;font-weight:700;color:#684b82}
+.dd-intro h1 {font-size:clamp(2.8rem,5.6vw,5.4rem);line-height:.91;letter-spacing:-.065em}
+.dd-portrait {
+  width:100%;margin:0;position:relative;overflow:hidden;aspect-ratio:.84;
+  border-radius:46% 46% 22px 22px;border:4px solid #fff8;
+  box-shadow:0 12px 28px #56367520;
+}
+.dd-routine {grid-column:1;grid-row:1;transform:translateY(-16px)}
+.dd-gift {grid-column:3;grid-row:1;transform:translateY(16px)}
+.dd-portrait .hero-img {
+  width:100%;height:100%;position:absolute;inset:0;object-fit:cover;
+  border-radius:0;box-shadow:none
+}
+.dd-portrait figcaption {
+  position:absolute;inset:auto 0 0;padding:18px 4px 8px;color:var(--ink);
+  background:linear-gradient(transparent,#faf4ffed 56%);font-size:.75rem;font-weight:700
+}
+.shop-dd .catalog {padding:36px 0 48px}
+.shop-dd .catalog-head {display:grid;justify-content:center;justify-items:center;text-align:center;gap:12px}
+.shop-dd .filters {justify-content:center}
+.shop-dd .filter {border-color:#dacbea;background:#f4eefb}
+.shop-dd .filter[aria-pressed=true] {background:var(--accent);border-color:var(--accent)}
+.shop-dd .catalog-intro {text-align:center;margin:0 auto 19px;max-width:55ch}
+.shop-dd .product {
+  padding:9px;border:1px solid #e9dff0;background:white;border-radius:24px;
+  box-shadow:0 8px 18px #5942710a
+}
+.shop-dd .product img {border-radius:15px}
+.shop-dd .product-photo {border-radius:15px}
+.shop-dd .product .details {padding:13px 6px 7px}
+.shop-dd .add-order {border-radius:30px}
+@media(max-width:680px) {
+  .shop-dd .page {width:calc(100% - 26px)}
+  .shop-dd .top {min-height:66px}
+  .shop-dd .brand-icon {width:34px;height:34px;font-size:.88rem}
+  .dd-intro {grid-template-columns:1fr 1fr;gap:13px;min-height:0;padding:20px 18px 18px;border-radius:27px}
+  .dd-intro .hero-copy {grid-row:1;grid-column:1/-1}
+  .dd-intro .hero-copy p {margin:9px auto 13px}
+  .dd-intro .hero-copy .hero-section-name {margin-bottom:7px}
+  .dd-intro h1 {font-size:clamp(3rem,10.2vw,4.75rem)}
+  .dd-portrait {aspect-ratio:1.24;border-radius:19px;border-width:2px}
+  .dd-routine {grid-column:1;grid-row:2;transform:none}
+  .dd-gift {grid-column:2;grid-row:2;transform:none}
+  .dd-portrait figcaption {font-size:.63rem;padding:11px 4px 5px}
+  .shop-dd .products {grid-template-columns:1fr}
+  .shop-dd .product {display:grid;grid-template-columns:42% 1fr;gap:10px;align-items:center;padding:8px;border-radius:19px}
+  .shop-dd .product .details {padding:3px 4px 3px 0}
+  .shop-dd .product .kind {font-size:.72rem}
+}
 </style>
 </head>
-<body>
+<body class="shop-dd">
 <main class="page">
   <header class="top">
     <div class="brand"><span class="brand-icon" aria-hidden="true">DS</span><span class="wordmark">D&AMP;D SKINCARE</span></div>
@@ -284,20 +346,25 @@ body:has(.cart[open]) {overflow:hidden}
       <button class="cart-toggle" id="cart-toggle" type="button" aria-haspopup="dialog">Carrito <span class="cart-count" id="cart-count">0</span></button>
     </div>
   </header>
-  <section class="hero" aria-labelledby="hero-title">
+  
+  <section class="hero dd-intro" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">Tu rutina,<br>a tu manera</h1>
-      <p>Kits de cuidado facial y regalos</p>
-      <a class="primary" href="#catalogo">Ver catálogo</a>
+      <p class="hero-section-name">Skincare · Maracaibo</p>
+      <h1 id="hero-title">Un momento<br>para tu piel</h1>
+      <p>Rutinas, hidratación y kits para regalar.</p>
+      <a class="primary" href="#catalogo">Ver rutinas y regalos</a>
     </div>
-    <div class="hero-art hero-photo"><div class="hero-picture">
-      <span class="hero-photo-brand">D&amp;D Skincare</span>
-      <img class="hero-img" src="images/dd-rutina.webp" alt="Kit de rutina facial">
-      <span class="hero-photo-credit">Kit de rutina facial<small>TikTok · @desireemedinaaa</small></span>
-    </div></div>
+    <figure class="dd-portrait dd-routine">
+      <img class="hero-img" src="images/dd-rutina.webp" alt="Kit de rutina facial" width="850" height="850">
+      <figcaption>Kit de rutina facial</figcaption>
+    </figure>
+    <figure class="dd-portrait dd-gift">
+      <img class="hero-img" src="images/dd-regalo.webp" alt="Caja de regalo skincare" width="850" height="850">
+      <figcaption>Caja de regalo skincare</figcaption>
+    </figure>
   </section>
   <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
-    <div class="catalog-head"><h2 id="catalog-title">Catálogo</h2>
+    <div class="catalog-head"><h2 id="catalog-title">Rutinas y regalos</h2>
     <div class="filters" role="group" aria-label="Categorías"><button class="filter" data-filter="Todas" aria-pressed="true">Todo</button><button class="filter" data-filter="Rutinas" aria-pressed="false">Rutinas</button><button class="filter" data-filter="Regalos" aria-pressed="false">Regalos</button></div></div>
     <p class="catalog-intro">Demo · Imágenes generadas y precios de muestra. Confirma modelos, precios y disponibilidad con la tienda.</p>
     <div class="products" id="products"></div>
